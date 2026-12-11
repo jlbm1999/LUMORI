@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumori · Web corporativa e infraestructura en AWS</title>
+  <meta name="description" content="Escaparate técnico de Lumori: web corporativa e infraestructura serverless en AWS.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <style>
+    :root { --theme-color: #b8902f; }
+    .markdown-section { max-width: 980px; }
+    .markdown-section img { max-width: 100%; }
+    .markdown-section table { display: table; width: 100%; }
+    .markdown-section details { margin: 1em 0; padding: .6em 1em; border: 1px solid #e5e5e5; border-radius: 6px; }
+    .markdown-section summary { cursor: pointer; }
+    .markdown-section .mermaid { text-align: center; margin: 1.5em 0; }
+    .markdown-section blockquote.note { border-left-color: #0969da; background: #f0f6ff; }
+    .app-name-link { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div id="app">Cargando…</div>
+  <script>
+    window.$docsify = {
+      name: 'Lumori',
+      repo: 'https://github.com/jlbm1999/LUMORI',
+      loadSidebar: true,
+      alias: { '/docs/_sidebar.md': '/_sidebar.md' },
+      subMaxLevel: 2,
+      relativePath: true,
+      auto2top: true,
+      homepage: 'README.md',
+      search: { placeholder: 'Buscar', noData: 'Sin resultados', depth: 3 },
+      plugins: [function (hook) {
+        hook.beforeEach(function (md) {
+          // GitHub alerts -> plain notes
+          var L = { NOTE: 'Nota', TIP: 'Consejo', IMPORTANT: 'Importante', WARNING: 'Aviso', CAUTION: 'Precaución' };
+          md = md.replace(/^> \[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\][ \t]*\r?\n> ?/gm, function (_, k) { return '> **' + L[k] + '.** '; });
+          // links to raw files (not images) open the file itself
+          md = md.replace(/(^|[^!])\[([^\]]+)\]\(([^)\s]+\.(?:svg|png|gif))\)/g, "$1[$2]($3 ':ignore')");
+          // the "view as web" badge is pointless here
+          md = md.replace(/^.*<!-- web-link -->.*\n/m, '');
+          return md;
+        });
+        hook.doneEach(function () {
+          if (window.mermaid) mermaid.run({ querySelector: '.markdown-section .mermaid' });
+        });
+      }],
+      markdown: {
+        renderer: {
+          code: function (code, lang) {
+            if (lang === 'mermaid') return '<div class="mermaid">' + code.replace(/</g, '&lt;') + '</div>';
+            return this.origin.code.apply(this, arguments);
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });</script>
+</body>
+</html>

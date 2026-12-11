@@ -1,5 +1,7 @@
 # Lumori — Web corporativa e infraestructura en AWS
 
+<p><a href="https://jlbm1999.github.io/LUMORI/"><b>🌐 Ver la documentación como página web →</b></a></p> <!-- web-link -->
+
 > Proyecto personal end to end: diseño y desarrollo de la web de **Lumori** (máquinas expendedoras de fragancias premium en locales de ocio de Madrid) y de toda la infraestructura cloud que la sirve, desplegada como código en AWS.
 
 Este repositorio es un **escaparate técnico**. Explica qué se construyó, cómo está organizado y por qué se tomaron ciertas decisiones.
