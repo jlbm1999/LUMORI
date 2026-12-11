@@ -7,7 +7,7 @@
 Este repositorio es un **escaparate técnico**. Explica qué se construyó, cómo está organizado y por qué se tomaron ciertas decisiones.
 
 > [!NOTE]
-> El código de la infraestructura se puede consultar en [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), un fork de la última versión del repositorio original, que no se publicará. El código de la web y los recursos gráficos originales siguen siendo privados. La web **lumori.es** ya no está disponible, pues la actividad comercial cesó y se retiraron los recursos.
+> El código de la infraestructura se puede consultar en [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), una copia saneada de la última versión del repositorio original, que no se publicará. El código de la web y los recursos gráficos originales siguen siendo privados. La web **lumori.es** ya no está disponible, pues la actividad comercial cesó y se retiraron los recursos.
 
 ## Vista previa
 
@@ -56,7 +56,7 @@ La web era el escaparate comercial del negocio. Presentaba el producto, mostraba
 Un único dominio y una única distribución de CloudFront sirven **tanto la web como la API**. La ruta `/contact` se envía a API Gateway y el resto se sirve desde S3. Así:
 
 - el navegador hace peticiones del **mismo origen** (no hay problemas de CORS ni hay que exponer la URL de la API);
-- **un solo WAF** protege la web y el backend en el edge;
+- **un solo WAF** protege la web y el backend en el edge (en la [versión pública](#organización-del-código-y-repositorios), la Lambda además rechaza las peticiones que no llegan a través de CloudFront);
 - el bucket S3 **no es público**: solo CloudFront puede leerlo, gracias a Origin Access Control.
 
 📄 Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md).
@@ -97,7 +97,7 @@ Un único dominio y una única distribución de CloudFront sirven **tanto la web
 | `lumori-web-page` | Frontend: HTML, CSS, JavaScript y recursos de marca | Privado |
 
 > [!IMPORTANT]
-> [`lumori-templates-public`](https://github.com/jlbm1999/lumori-templates-public) es un **fork de la última versión** de `lumori-templates`. El repositorio original no se va a publicar. En el fork, los datos propios de la cuenta de AWS (como el certificado ACM) se han sustituido por *placeholders*.
+> [`lumori-templates-public`](https://github.com/jlbm1999/lumori-templates-public) es una **copia saneada de la última versión** de `lumori-templates` (no un fork de GitHub: el original es privado y no se va a publicar). En la copia, los datos propios de la cuenta de AWS (como el certificado ACM) se han sustituido por *placeholders*. Después se le añadieron algunos refuerzos de seguridad que no llegaron a estar en producción; se detallan en [Seguridad](docs/seguridad.md#refuerzos-en-la-versión-pública).
 >
 > El repositorio del frontend (`lumori-web-page`) no se publica: es una landing estática sencilla y su código no tiene especial relevancia técnica. Su resultado se puede ver en la [vista previa](#vista-previa) y se describe en [`docs/frontend.md`](docs/frontend.md).
 

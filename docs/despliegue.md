@@ -3,7 +3,7 @@
 [← Volver al README](../README.md)
 
 > [!TIP]
-> Los scripts y las plantillas descritos aquí están publicados en [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), un fork de la última versión del repositorio original de infraestructura.
+> Los scripts y las plantillas descritos aquí están publicados en [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), una copia saneada de la última versión del repositorio original de infraestructura.
 
 Todo el despliegue está automatizado con un script Bash sobre AWS CLI y CloudFormation. El mismo script sirve para los dos entornos:
 
