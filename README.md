@@ -97,7 +97,7 @@ Un único dominio y una única distribución de CloudFront sirven **tanto la web
 | `lumori-web-page` | Frontend: HTML, CSS, JavaScript y recursos de marca | Privado |
 
 > [!IMPORTANT]
-> [`lumori-templates-public`](https://github.com/jlbm1999/lumori-templates-public) es un **fork de la última versión** de `lumori-templates`. El repositorio original no se va a publicar. En el fork, los datos propios de la cuenta de AWS (como el certificado ACM) se han sustituido por *placeholders* y todo el contenido está traducido al inglés.
+> [`lumori-templates-public`](https://github.com/jlbm1999/lumori-templates-public) es un **fork de la última versión** de `lumori-templates`. El repositorio original no se va a publicar. En el fork, los datos propios de la cuenta de AWS (como el certificado ACM) se han sustituido por *placeholders*.
 >
 > El repositorio del frontend (`lumori-web-page`) no se publica: es una landing estática sencilla y su código no tiene especial relevancia técnica. Su resultado se puede ver en la [vista previa](#vista-previa) y se describe en [`docs/frontend.md`](docs/frontend.md).
 
