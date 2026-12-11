@@ -1,6 +1,6 @@
 # Despliegue y entornos
 
-[← Volver al README](../README.md)
+←← Volver al README](../README.md)
 
 Todo el despliegue está automatizado con un script Bash sobre AWS CLI y CloudFormation. El mismo script sirve para los dos entornos:
 
@@ -12,7 +12,7 @@ Todo el despliegue está automatizado con un script Bash sobre AWS CLI y CloudFo
 ./destroy.sh stg                   # elimina todo staging (se niega a tocar prod)
 ```
 
-> [!CAUTION]
+> ←!CAUTION]
 > `destroy.sh` se niega a tocar producción, y `deploy.sh prod` pide escribir `yes` antes de continuar.
 
 ## Pipeline de `deploy.sh`

@@ -7,7 +7,7 @@
 Este repositorio es un **escaparate técnico**. Explica qué se construyó, cómo está organizado y por qué se tomaron ciertas decisiones.
 
 > [!NOTE]
-> El código fuente y los recursos gráficos originales están en repositorios privados. La web **lumori.es** ya no está disponible, pues la actividad comercial cesó y se retiraron los recursos.
+> El código de la infraestructura se puede consultar en [**lumori-templates-public**](https://github.com/jlbm1999/lumori-templates-public), un fork de la última versión del repositorio original, que no se publicará. El código de la web y los recursos gráficos originales siguen siendo privados. La web **lumori.es** ya no está disponible, pues la actividad comercial cesó y se retiraron los recursos.
 
 ## Vista previa
 
@@ -88,7 +88,18 @@ Un único dominio y una única distribución de CloudFront sirven **tanto la web
 
 ---
 
-## Organización del código (repos privados)
+## Organización del código y repositorios
+
+| Repositorio | Contenido | Visibilidad |
+|---|---|---|
+| [`lumori-templates-public`](https://github.com/jlbm1999/lumori-templates-public) | Infraestructura: plantillas de CloudFormation, Lambda del formulario, scripts de despliegue y workflows | **Público** |
+| `lumori-templates` | Repositorio original de la infraestructura | Privado (no se publicará) |
+| `lumori-web-page` | Frontend: HTML, CSS, JavaScript y recursos de marca | Privado |
+
+> [!IMPORTANT]
+> [`lumori-templates-public`](https://github.com/jlbm1999/lumori-templates-public) es un **fork de la última versión** de `lumori-templates`. El repositorio original no se va a publicar. En el fork, los datos propios de la cuenta de AWS (como el certificado ACM) se han sustituido por *placeholders* y todo el contenido está traducido al inglés.
+>
+> El repositorio del frontend (`lumori-web-page`) no se publica: es una landing estática sencilla y su código no tiene especial relevancia técnica. Su resultado se puede ver en la [vista previa](#vista-previa) y se describe en [`docs/frontend.md`](docs/frontend.md).
 
 ```mermaid
 flowchart LR
@@ -102,7 +113,7 @@ flowchart LR
         W6[".github/workflows"]
     end
 
-    subgraph TPL["📦 lumori-templates"]
+    subgraph TPL["📦 lumori-templates · público como lumori-templates-public"]
         direction TB
         T1["cloudformation/<br/>01-waf-global<br/>02-contact-api<br/>03-hosting"]
         T2["src/lambda/<br/>contact-form-lambda.py"]
@@ -138,4 +149,4 @@ La web y la infraestructura están en **repositorios separados**: cada uno tiene
 
 ---
 
-<sub>© Lumori. Todos los derechos reservados. Este repositorio tiene fines de portfolio: no incluye código fuente ni recursos de marca.</sub>
+<sub>© Lumori. Todos los derechos reservados. Este repositorio tiene fines de portfolio: no incluye código fuente ni recursos de marca. El código de la infraestructura está publicado en [lumori-templates-public](https://github.com/jlbm1999/lumori-templates-public).</sub>

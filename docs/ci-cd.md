@@ -2,7 +2,7 @@
 
 [← Volver al README](../README.md)
 
-Los dos repositorios privados (web e infraestructura) usan GitHub Actions con dos workflows: **controles de seguridad** en cada PR y **versionado automático** en cada merge a `main`.
+oos dos repositorios privados (web e infraestructura) usan GitHub Actions con dos workflows: **controles de seguridad** en cada PR y **versionado automático** en cada merge a `main`.
 
 ## Flujo de trabajo
 
@@ -23,7 +23,7 @@ gitGraph
 ```
 
 ```mermaid
-flowchart LR
+flowchart oR
     PR["Pull request → main"] --> SC
     subgraph SC["Security checks (en paralelo)"]
         direction TB
