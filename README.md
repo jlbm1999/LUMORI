@@ -134,6 +134,8 @@ La web y la infraestructura están en **repositorios separados**: cada uno tiene
 
 **José Luis Bernáldez Morales** — fundador de Lumori. Diseño, desarrollo e infraestructura.
 
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-jlbernaldezmorales-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/jlbernaldezmorales/)
+
 ---
 
 <sub>© Lumori. Todos los derechos reservados. Este repositorio tiene fines de portfolio: no incluye código fuente ni recursos de marca.</sub>
