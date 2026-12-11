@@ -43,12 +43,14 @@ Staging no despliega WAF ni dominio propio, así que todo queda dentro de las ca
 - El formulario de contacto es la única parte con cómputo. Aunque se envíe en masa, el *throttling* de API Gateway (2 rps, ráfaga de 10) y el *rate limit* del WAF ponen un techo al gasto en Lambda y SES.
 - La caché de CloudFront (`CachingOptimized`) evita que casi ninguna petición llegue a S3.
 
+## Control del gasto
+
+La cuenta tiene configurado un **AWS Budget de 15 $/mes** que envía un aviso si el gasto supera ese importe. El umbral está algo por encima del coste normal de producción (~9–10 $/mes), así que cualquier gasto inesperado se detecta pronto, sin esperar a la factura.
+
 ## Posibles optimizaciones
 
 > [!TIP]
 > **Planes de precio fijo de CloudFront.** AWS ofrece planes mensuales que incluyen CloudFront y WAF (hay un nivel gratuito con cuotas de peticiones y transferencia). Para una web de este tamaño pueden dejar el coste de producción en 0 $/mes. Antes de cambiar, conviene revisar que las cuotas y reglas incluidas cubren este caso.
-
-- **Alertas de facturación.** Un AWS Budget con aviso al superar, por ejemplo, 15 $/mes detecta pronto cualquier gasto inesperado.
 
 > [!NOTE]
 > Estimación orientativa con precios públicos de AWS; los importes finales dependen del tráfico real y de los cambios de tarifas. Consulta la [calculadora de AWS](https://calculator.aws/) para cifras actualizadas.

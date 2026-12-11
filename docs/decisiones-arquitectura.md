@@ -21,7 +21,7 @@ Lumori sigue un patrón muy extendido en AWS para webs corporativas: **sitio est
 
 ## Por qué encaja con Lumori
 
-**Coste ajustado al tamaño del negocio.** Con el tráfico de una web corporativa, casi todo cabe en las capas gratuitas de AWS. Producción cuesta unos **9–10 $/mes**, casi todo del WAF, y staging prácticamente nada. Se puede destruir y recrear con un comando ([detalle de costes](costes.md)).
+**Coste ajustado al tamaño del negocio.** Con el tráfico de una web corporativa, casi todo cabe en las capas gratuitas de AWS. Producción cuesta unos **9–10 $/mes**, casi todo del WAF, y staging prácticamente nada. Se puede destruir y recrear con un comando, y un **AWS Budget de 15 $/mes** avisa de cualquier desviación ([detalle de costes](costes.md)).
 
 **Seguridad alta para un coste bajo.** La superficie de ataque es pequeña: una web estática y una única ruta de API. Al no haber servidores, desaparecen los riesgos de parches y accesos remotos. El WAF, el cifrado en tránsito y en reposo, y los permisos acotados vienen de serie en las plantillas, así que no dependen de configurar nada a mano.
 
@@ -51,7 +51,7 @@ Lumori es una **web corporativa pequeña, con poco tráfico y poca exposición**
 | Mejora | Por qué no se aplicó (por ahora) |
 |---|---|
 | **Cuentas de AWS separadas** para staging y producción | Exige gestionar AWS Organizations y permisos entre cuentas. Para una persona y dos entornos pequeños, basta con separarlos por nombres, etiquetas y stacks. |
-| **Alarmas y avisos** (errores, bloqueos del WAF, gasto) | Con este volumen los logs se revisan bien a mano. El primer paso sería un **AWS Budget** con aviso de gasto, como se propone en [costes](costes.md#posibles-optimizaciones). |
+| **Alarmas y avisos técnicos** (errores, bloqueos del WAF) | Con este volumen los logs se revisan bien a mano. El gasto sí está vigilado: la cuenta tiene un [AWS Budget de 15 $/mes](costes.md#control-del-gasto). |
 | **Logs de acceso** de CloudFront, S3 y API Gateway | Añaden almacenamiento y, sobre todo, alguien que los analice. Los logs de la Lambda y las métricas del WAF cubren lo esencial. |
 | **Todo el tráfico de la API a través de CloudFront** | La API ya está protegida por throttling, validación en servidor y hCaptcha. Hacer que cada petición pase también por el WAF es un refuerzo pendiente. |
 | **Despliegue continuo y tests funcionales** | Los despliegues son poco frecuentes y se lanzan a mano con un script probado en staging. Automatizarlos desde CI obligaría a gestionar credenciales de AWS en GitHub (por ejemplo, con OIDC). |

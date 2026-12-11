@@ -35,6 +35,12 @@ Se aplican con una *Response Headers Policy* de CloudFront, tanto a la web está
 - **Cifrado en reposo** (SSE-S3) y **versionado**, con expiración automática de las versiones antiguas a los 30 días.
 - En producción el bucket se conserva aunque se elimine el stack.
 
+## Acceso a la cuenta de AWS
+
+- **No se trabaja con el usuario root.** Siguiendo las buenas prácticas de AWS, las credenciales de root no se usan para el día a día ni para desplegar.
+- La administración de la cuenta y los despliegues con `deploy.sh` se hacen con **roles de IAM** que tienen los privilegios necesarios para cada tarea.
+- Así, si una sesión o unas credenciales de trabajo se vieran comprometidas, el alcance quedaría limitado a lo que permite ese rol, nunca a la cuenta entera.
+
 ## Identidad y secretos
 
 ![Permisos IAM de la Lambda](img/seguridad-iam.png)
