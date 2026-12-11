@@ -60,6 +60,7 @@ Se aplican con una *Response Headers Policy* de CloudFront, tanto a la web está
 Tras retirar la web, la copia publicada en [lumori-templates-public](https://github.com/jlbm1999/lumori-templates-public) recibió algunos refuerzos que **no llegaron a desplegarse en producción**:
 
 - **Verificación de origen.** CloudFront añade a `/contact` una cabecera `X-Origin-Verify` con un secreto aleatorio guardado en SSM. La Lambda rechaza (403) las peticiones que no la traen, así que la URL directa de API Gateway ya no permite saltarse el WAF ni las cabeceras de seguridad.
+  - *Limitaciones conocidas:* el secreto es estático (se genera una vez por entorno y no rota automáticamente). Además, como se pasa como parámetro `NoEcho` de CloudFormation, queda guardado en la configuración de la distribución de CloudFront y lo puede ver cualquiera con permiso para leerla. Es un patrón habitual y suficiente para este caso; para rotarlo, basta con cambiar el valor en SSM y volver a ejecutar `deploy.sh`.
 - **El captcha falla cerrado en producción.** Si la Lambda no puede leer el secreto de hCaptcha, o sigue siendo el *placeholder* de staging, rechaza la petición en lugar de omitir la verificación.
 - **IAM más acotado.** La Lambda solo puede usar `ses:SendEmail` (no `SendRawEmail`) y únicamente con la identidad del remitente.
 - **CI más estricto.** La action de Checkov está fijada a un commit concreto, y cada check omitido tiene su justificación escrita.
