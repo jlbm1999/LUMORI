@@ -2,7 +2,7 @@
 
 [← Volver al README](../README.md)
 
-oos dos repositorios privados (web e infraestructura) usan GitHub Actions con dos workflows: **controles de seguridad** en cada PR y **versionado automático** en cada merge a `main`.
+Los dos repositorios del proyecto (web e infraestructura) usan GitHub Actions con dos workflows: **controles de seguridad** en cada PR y **versionado automático** en cada merge a `main`. Los workflows de la infraestructura se pueden ver en [lumori-templates-public](https://github.com/jlbm1999/lumori-templates-public/tree/main/.github/workflows).
 
 ## Flujo de trabajo
 
@@ -23,7 +23,7 @@ gitGraph
 ```
 
 ```mermaid
-flowchart oR
+flowchart LR
     PR["Pull request → main"] --> SC
     subgraph SC["Security checks (en paralelo)"]
         direction TB
